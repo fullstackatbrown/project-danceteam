@@ -11,7 +11,7 @@ function HandleClick({imageId}) {
 
 <h1>Gallery</h1>
     <div>
-        <div><imageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
-        <div><imageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
-        <div><imageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
+        <div><ImageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
+        <div><ImageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
+        <div><ImageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
     </div>

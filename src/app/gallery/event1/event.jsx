@@ -15,7 +15,7 @@ function HandleImageClick({imageId}) {
     redirect to imageId gallery website idk
 }
 <div>
-<name eventName=whatevername />
+<Name eventName=whatevername />
 </div>
 <div>
     <Image image=whateverimage substitle=substitle onImageClick=HandleImageClick(imageId) />
