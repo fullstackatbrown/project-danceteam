@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   // TODO: Update your page's link here accordingly
@@ -11,6 +14,8 @@ const links = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   return (
     <nav className="border-b border-zinc-200 py-4 dark:border-zinc-800">
       <div className="content-width flex items-center justify-between">
@@ -18,16 +23,21 @@ export default function Navbar() {
           Brown Dance Team
         </Link>
         <ul className="flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
-          {links.map(({ href, label }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className="hover:text-black dark:hover:text-white"
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
+          {links.map(({ href, label }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <li key={label}>
+                <Link
+                  href={href}
+                  className={`hover:text-black dark:hover:text-white ${
+                    active ? "underline underline-offset-4" : ""
+                  }`}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </nav>
