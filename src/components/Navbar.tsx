@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   // TODO: Update your page's link here accordingly
-  { label: "About", href: "/not-found" },
+  { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
