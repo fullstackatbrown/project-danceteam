@@ -5,7 +5,7 @@ import { eventDateParts, formatEventDate } from './formatEventDate';
 
 export default async function EventsPage(){
     const data = await cosmic.objects
-    .find({ type : 'events'})
+    .find({ type : 'posts'})
     .props('title,slug,metadata,description,location')
     .limit(10)
     .depth(1);
@@ -17,7 +17,7 @@ export default async function EventsPage(){
                     <p className="text-sm font-semibold uppercase tracking-widest text-red-700">Brown Dance Team</p>
                     <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Events</h1>
                     <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-                        Shows, workshops, and performances. Tap an event for details.
+                        Halftime Shows, competitions, and community performances. Tap a post for details.
                     </p>
                 </header>
 
@@ -28,7 +28,10 @@ export default async function EventsPage(){
                 ) : (
                     <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                         {data.objects.map((event) => {
-                            const date = eventDateParts(event.metadata?.event_date);
+                            const date = eventDateParts(event.metadata?.date_posted);
+                            const title = event.metadata?.post_name || event.title;
+                            // rich-text content is HTML; strip tags for a short plain-text excerpt
+                            const excerpt = event.metadata?.content?.replace(/<[^>]+>/g, ' ').trim();
                             return (
                                 <li key={event.slug}>
                                     <Link
@@ -40,7 +43,7 @@ export default async function EventsPage(){
                                                 <img
                                                     className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
                                                     src={event.metadata.poster.imgix_url}
-                                                    alt={`Poster for ${event.title}`}
+                                                    alt={`Poster for ${title}`}
                                                     loading="lazy"
                                                 />
                                             )}
@@ -52,12 +55,15 @@ export default async function EventsPage(){
                                             )}
                                         </div>
                                         <div className="flex flex-1 flex-col gap-2 p-5">
-                                            <h2 className="text-lg font-semibold leading-snug group-hover:text-red-700">{event.title}</h2>
+                                            {event.metadata?.category?.title && (
+                                                <span className="self-start rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">{event.metadata.category.title}</span>
+                                            )}
+                                            <h2 className="text-lg font-semibold leading-snug group-hover:text-red-700">{title}</h2>
                                             <p className="text-sm text-zinc-600">
-                                                {[formatEventDate(event.metadata?.event_date), event.metadata?.location].filter(Boolean).join(' · ')}
+                                                {[formatEventDate(event.metadata?.date_posted), event.metadata?.location].filter(Boolean).join(' · ')}
                                             </p>
-                                            {event.metadata?.description && (
-                                                <p className="line-clamp-3 text-sm leading-relaxed text-zinc-700">{event.metadata.description}</p>
+                                            {excerpt && (
+                                                <p className="line-clamp-3 text-sm leading-relaxed text-zinc-700">{excerpt}</p>
                                             )}
                                         </div>
                                     </Link>

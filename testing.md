@@ -4,18 +4,18 @@ No automated test runner is set up yet (jest is the preferred stack per AGENTS.m
 
 ## Events pages (`/events`, `/events/[slug]`)
 
-Scope: UI-only restyle. Data fetching through the Cosmic client is unchanged.
+The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (required), and `poster`, `location`, `content` (optional; `content` is rich-text HTML).
 
 ### Key behaviors / invariants
-- `/events` lists every event returned by Cosmic as a card linking to `/events/<slug>`.
-- Each card shows title, poster, date, location, and description.
-- `/events/[slug]` shows the same fields and a back link to `/events`.
+- `/events` lists published posts as cards linking to `/events/<slug>`. Draft posts never appear.
+- Each card shows the category label, post name, date posted, and optionally the poster, location, and a plain-text content excerpt with no HTML tags visible.
+- `/events/[slug]` shows the same fields, renders `content` as formatted HTML (links, lists, headings), and has a back link to `/events`.
 - Dates stored as `YYYY-MM-DD` render as a readable date (e.g. "Mar 14, 2026") with no timezone off-by-one.
 
 ### Edge cases / failure modes
 - Event with no poster: card renders a placeholder block, no crash.
 - Missing or unparseable `event_date`: shows the raw value, or nothing if empty.
-- Missing location or description: that line is omitted.
+- Missing location, content, or category: that element is omitted.
 - Zero events: listing shows an empty-state message.
 - Long titles/descriptions: card text clamps; detail page wraps without horizontal scroll.
 

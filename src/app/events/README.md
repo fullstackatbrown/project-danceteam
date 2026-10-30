@@ -1,10 +1,12 @@
 # Events pages
 
-`/events` loads up to 10 objects of type `events` from Cosmic. Each event is shown as a card with its title, poster, description, date, and location. The card links to `/events/[slug]`.
+`/events` loads up to 10 objects of type `posts` from Cosmic. Each post is shown as a card with its category label, post name, date posted, optional poster and location, and a plain-text excerpt of its rich-text content. The card links to `/events/[slug]`, which renders the full rich-text content as HTML.
+
+Cosmic returns only published posts by default, so drafts stay hidden. Categories (Halftime Shows, Competitions, Community Performances, Others) are `categories` objects linked through the `category` field and expanded with `depth(1)`.
 
 The `[slug]` page reads the slug from the URL, queries Cosmic for that event (limited to one result), and shows the same event details with a link back to `/events`. Both pages use the shared Cosmic client in `src/lib/cosmic.ts`, configured with environment variables.
 
-The current styling is a minimal placeholder until the designers deliver the final page design. Dates are formatted by `formatEventDate.ts`. Missing posters, dates, locations, or descriptions are skipped instead of crashing the page. See `testing.md` at the repo root for the manual test checklist.
+The current styling is a minimal placeholder until the designers deliver the final page design. Dates are formatted by `formatEventDate.ts`. Missing posters, locations, categories, or content are skipped instead of crashing the page. See `testing.md` at the repo root for the manual test checklist.
 
 ## App layout
 
