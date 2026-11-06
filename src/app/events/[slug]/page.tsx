@@ -22,7 +22,10 @@ export default async function EventDetailPage({ params }: Props) {
     .catch((err) => { if (err?.status === 404) return null; throw err; });
 
     const event = data?.objects[0];
-    if (!event) notFound();
+    if (!event){
+        console.log(data);
+        notFound();
+    }
 
     const { metadata } = event;
     const title = metadata?.post_name || event.title;
