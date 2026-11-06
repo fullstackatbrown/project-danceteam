@@ -17,7 +17,6 @@
 //        <div><ImageCard image=whateverImage event=whatevername onCardClick=HandleClick(imageId) /></div>
 //   </div>
 
-<<<<<<< HEAD
 import Link from "next/link";
 
 type ImgsProps = {
@@ -36,14 +35,12 @@ function Imgs( {path, alt}: ImgsProps ) {
     </div>
   )
 }
-=======
 import { getImage } from "../lib/images";
 
 // type ImgsProps = {
 //   path: string
 //   alt: string
 // }
->>>>>>> 7d1ee4a (Set up the page so it pulls images from cosmic)
 
 // function Imgs( {path, alt}: ImgsProps ) {
 //   return(
