@@ -10,7 +10,7 @@ const links = [
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Videos", href: "/videos" },
-  { label: "Sponsors", href: "/not-found" },
+  { label: "Sponsors", href: "/sponsors" },
 ];
 
 export default function Navbar() {
