@@ -1,5 +1,11 @@
 type CosmicImage = { url: string; imgix_url: string };
 
+// One row of the `hero_slides` repeater in Cosmic.
+export type HeroSlide = {
+    image?: CosmicImage | null;
+    alt_text?: string;
+};
+
 export type Homepage = {
     id: string;
     slug: string;
@@ -7,7 +13,7 @@ export type Homepage = {
     metadata: {
         hero_title: string;
         hero_tagline: string;
-        hero_image?: CosmicImage | null;
+        hero_slides?: HeroSlide[] | null;
         intro_text: string;
     };
 };
