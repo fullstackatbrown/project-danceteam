@@ -4,6 +4,7 @@ import { notFound  } from "next/navigation";
 import { cosmic } from "@/lib/cosmic";
 import Link from "next/link";
 import { formatEventDate } from "../formatEventDate";
+import { MDXRemote } from 'next-mdx-remote/rsc';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -83,11 +84,12 @@ export default async function EventDetailPage({ params }: Props) {
                         </dl>
 
                         {metadata?.content && (
-                            // rich-text HTML authored by the team in Cosmic (trusted source)
-                            <div
-                                className="mt-6 max-w-prose space-y-4 text-base leading-relaxed text-zinc-700 [&_a]:text-red-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"
-                                dangerouslySetInnerHTML={{ __html: metadata.content }}
-                            />
+                            // markdown HTML authored by the team in Cosmic (trusted source)
+                            // <div
+                            //     className="mt-6 max-w-prose space-y-4 text-base leading-relaxed text-zinc-700 [&_a]:text-red-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"
+                            //     dangerouslySetInnerHTML={{ __html: metadata.content }}
+                            // />
+                            <MDXRemote source={metadata.content} />
                         )}
                     </div>
                 </article>

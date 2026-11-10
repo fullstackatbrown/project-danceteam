@@ -3,6 +3,8 @@ import { cosmic } from '@/lib/cosmic';
 import Link from 'next/link';
 import { eventDateParts, formatEventDate } from './formatEventDate';
 import { notFound } from 'next/navigation';
+import { MDXRemote } from 'next-mdx-remote/rsc';
+
 
 export default async function EventsPage(){
     try {
@@ -11,6 +13,7 @@ export default async function EventsPage(){
         .props('title,slug,metadata,description,location')
         .limit(10)
         .depth(1);
+        
         console.log('EventsPage data(snapshot):', data.objects[0], '\nLength: ', data.total);
     
 
@@ -67,7 +70,7 @@ export default async function EventsPage(){
                                                     {[formatEventDate(event.metadata?.date_posted), event.metadata?.location].filter(Boolean).join(' · ')}
                                                 </p>
                                                 {excerpt && (
-                                                    <p className="line-clamp-3 text-sm leading-relaxed text-zinc-700">{excerpt}</p>
+                                                    <MDXRemote source={excerpt} className="mt-2 text-sm text-zinc-600" />
                                                 )}
                                             </div>
                                         </Link>
