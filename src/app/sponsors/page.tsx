@@ -52,12 +52,23 @@ export default async function SponsorsPage() {
                 <p className="max-w-xl text-zinc-400">
                     Interested in supporting us? We&apos;d love to hear from you.
                 </p>
-                <a
-                    href="mailto:TODO@brown.edu"
-                    className="w-fit rounded-full bg-white px-6 py-3 text-black"
-                >
-                    Contact Us
-                </a>
+                <div className="flex flex-wrap gap-4">
+                    <a
+                        href="mailto:TODO@brown.edu"
+                        className="w-fit rounded-full bg-white px-6 py-3 text-black"
+                    >
+                        Contact Us
+                    </a>
+                    {/* TODO: replace # with the sponsorship deck link */}
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-fit rounded-full border border-zinc-600 px-6 py-3 text-white hover:border-zinc-400"
+                    >
+                        View Sponsorship Deck
+                    </a>
+                </div>
             </section>
         </main>
     );
