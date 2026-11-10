@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getHomepage } from "@/lib/homepage";
 import { getLatestPosts } from "@/lib/post";
+import PhotoCarousel from "@/components/PhotoCarousel";
 
 // Shown until the `homepage` object exists in Cosmic.
 const fallback = {
@@ -17,13 +18,7 @@ export default async function Home() {
     <main className="flex flex-col bg-white text-zinc-900">
       {/* Hero */}
       <section className="relative bg-zinc-100 py-24">
-        {content.hero_image && (
-          <img
-            src={content.hero_image.imgix_url}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-40"
-          />
-        )}
+        <PhotoCarousel slides={content.hero_slides ?? []} />
         <div className="content-width relative flex flex-col gap-6">
           <h1 className="text-5xl font-semibold tracking-tight">{content.hero_title}</h1>
           <p className="max-w-xl text-lg text-zinc-700">{content.hero_tagline}</p>
