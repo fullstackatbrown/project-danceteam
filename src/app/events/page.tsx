@@ -6,13 +6,29 @@ import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 
 
-export default async function EventsPage(){
+// Cosmic answers an empty result with a 404 error, so treat that as no objects
+const orEmpty = (err: { status?: number }) => { if (err?.status === 404) return { objects: [], total: 0 }; throw err; };
+
+export default async function EventsPage({ searchParams }: PageProps<'/events'>){
+    const { category } = await searchParams;
     try {
-        const data = await cosmic.objects
-        .find({ type : 'posts'})
+        const { objects: allCategories } = await Promise.resolve(cosmic.objects
+        .find({ type: 'categories' })
+        .props('id,slug,title'))
+        .catch(orEmpty);
+
+        // removing others from the categories list to avoid confusion with the "All" option
+        const categories = allCategories.filter((c) => c.slug !== 'others');
+
+        // unknown or missing ?category= falls back to all posts
+        const active = categories.find((c) => c.slug === category);
+
+        const data = await Promise.resolve(cosmic.objects
+        .find({ type : 'posts', ...(active && { 'metadata.category': active.id }) })
         .props('title,slug,metadata,description,location')
-        .limit(10)
-        .depth(1);
+        .limit(50)
+        .depth(1))
+        .catch(orEmpty);
         
         console.log('EventsPage data(snapshot):', data.objects[0], '\nLength: ', data.total);
     
@@ -21,16 +37,32 @@ export default async function EventsPage(){
             <main className="flex-1 bg-white font-sans text-zinc-900">
                 <div className="content-width py-16 sm:py-24">
                     <header className="mb-12 max-w-2xl">
-                        <p className="text-sm font-semibold uppercase tracking-widest text-red-700">Brown Dance Team</p>
+                        {/* <p className="text-sm font-semibold uppercase tracking-widest text-red-700">Brown Dance Team</p> */}
                         <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Events</h1>
                         <p className="mt-4 text-lg leading-relaxed text-zinc-600">
                             Halftime Shows, competitions, community performances, and more. Tap a post for details.
                         </p>
                     </header>
 
+                    <nav aria-label="Filter by category" className="mb-10 flex flex-wrap gap-2">
+                        {[{ slug: '', title: 'All' }, ...categories].map((c) => {
+                            const isActive = c.slug === (active?.slug ?? '');
+                            return (
+                                <Link
+                                    key={c.slug || 'all'}
+                                    href={c.slug ? `/events?category=${c.slug}` : '/events'}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${isActive ? 'border-red-700 bg-red-700 text-white' : 'border-zinc-300 text-zinc-700 hover:border-zinc-500'}`}
+                                >
+                                    {c.title}
+                                </Link>
+                            );
+                        })}
+                    </nav>
+
                     {data.objects.length === 0 ? (
                         <p className="rounded-xl border border-dashed border-zinc-300 p-10 text-center text-zinc-600">
-                            No events yet. Check back soon.
+                            {active ? 'No posts in this category yet.' : 'No events yet. Check back soon.'}
                         </p>
                     ) : (
                         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
