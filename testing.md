@@ -33,6 +33,15 @@ The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (r
 - Markdown links show as underlined text (no link nested inside the card link); images in content are not shown on cards.
 - Text like `{new}` or `<$10` displays literally and never crashes the page. Excerpt clamps at 5 lines.
 
+### Post page design (`/events/[slug]`)
+- Burgundy banner with "All events" link (top left, back to `/events`), the title, and a category · date · location line (missing parts omitted).
+- With a poster: image in a red frame straddles the banner's bottom edge. Without: no empty frame, content starts right under the banner.
+- Content renders markdown full-size: `#`/`##` as centered red display headings, paragraphs, bold/italic, lists centered as a block, links red and opening in a new tab. Works for plain markdown and HTML-wrapped markdown.
+- "Other Posts" shows the most recent posts (by creation date) excluding the current one: 3 cards ≥1024px, 2 ≥640px, 1 on mobile. Posts without a poster show a burgundy block instead of an image.
+- If fetching other posts fails, the post still renders and the row is hidden.
+- Unknown slug still returns 404.
+- Share button (banner, right of title): where the browser supports the share sheet (most phones, Safari), it opens with the post title and URL; closing the sheet does nothing else. Elsewhere it copies the URL and shows "Link copied" for ~2s. If clipboard access fails it shows "Couldn't copy link". Status is announced to screen readers; button is keyboard-reachable with a visible focus ring.
+
 ### Manual checks
 - Widths 375px, 768px, 1024px, 1440px, 1600px: grid goes 1 → 2 → 3 → 3 → 3 columns, no horizontal scroll.
 - Keyboard: Tab reaches every card and the back link, with a visible focus ring.
@@ -40,6 +49,7 @@ The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (r
 - `npm run lint` and `npm run build` pass.
 
 ## Bug log
+- **Fixed:** on `/events/[slug]` with a poster, the whole gray content panel rose over the banner instead of only the image. Cause: the image's negative top margin collapsed through the `<article>`. Fix: `flow-root` on the article. Regression check: banner red stays visible on both sides of the image; the panel's side borders start at the banner's bottom edge.
 - **Fixed:** card excerpts showed raw markdown (`# H1 ## h2 __Bold__ - item`) on one line. Cause: `content` holds markdown (not HTML as assumed) and the excerpt helper collapsed newlines. Now newlines are preserved and excerpts render via `react-markdown`. Regression check: a post with headings, bold, and a list renders formatted on `/events`.
 - **Fixed:** `EventsPage(limit: number = 10)` received Next.js's props object, not a number, so `limit` was never `10`. The page now calls `.limit(10)` directly.
 - **Fixed:** an unknown slug on `/events/[slug]` errored instead of returning 404. `if (!event) notFound()` never fired on the array result, and Cosmic actually rejects empty finds with `{ status: 404 }`. The page now maps only that 404 to `notFound()`; other errors still throw. Regression check: visit `/events/does-not-exist` and expect the 404 page.

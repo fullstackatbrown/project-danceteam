@@ -4,11 +4,17 @@ import { notFound  } from "next/navigation";
 import { cosmic } from "@/lib/cosmic";
 import Link from "next/link";
 import { formatEventDate } from "../formatEventDate";
-import { MDXRemote } from 'next-mdx-remote/rsc';
+import { bodyFont, displayFont } from "../fonts";
+import PostContent from "./PostContent";
+import OtherPostCard from "./OtherPostCard";
+import ShareButton from "./ShareButton";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+// "Other Posts" visibility per index: 1 card on mobile, 2 from 640px, 3 from 1024px
+const OTHER_POST_VISIBILITY = ['block', 'hidden sm:block', 'hidden lg:block'];
 
 export default async function EventDetailPage({ params }: Props) {
 
@@ -24,75 +30,76 @@ export default async function EventDetailPage({ params }: Props) {
 
     const event = data?.objects[0];
     if (!event){
-        console.log(data);
         notFound();
     }
 
+    // Most recent posts for the "Other Posts" row. Fetch one extra in case the current post is among them.
+    // A failure here should not take down the post itself, so any error just hides the row.
+    const recent = await Promise.resolve(cosmic.objects
+    .find({ type: 'posts' })
+    .props('title,slug,metadata')
+    .sort('-created_at')
+    .limit(4))
+    .catch((err) => { if (err?.status !== 404) console.error('Error fetching other posts:', err); return { objects: [] }; });
+    const otherPosts = recent.objects.filter((p: { slug: string }) => p.slug !== slug).slice(0, 3);
+
     const { metadata } = event;
     const title = metadata?.post_name || event.title;
-    const date = formatEventDate(metadata?.date_posted);
+    const meta = [metadata?.category?.title, formatEventDate(metadata?.date_posted), metadata?.location].filter(Boolean).join(' · ');
+    const imageSrc: string | undefined = metadata?.poster?.imgix_url;
 
-    return ( // minimal placeholder styling until designer input is ready
-        <main className="flex-1 bg-white font-sans text-zinc-900">
-            <div className="content-width py-12 sm:py-16">
-                <Link
-                    href="/events"
-                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-sm font-medium text-zinc-600 transition-colors duration-200 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                        stroke="currentColor"
-                        className="h-4 w-4"
-                        aria-hidden="true"
+    return (
+        <main className={`${bodyFont.className} flex-1 bg-[#f4f4f4] text-zinc-900`}>
+            <header className="bg-[#7a1712] text-white">
+                <div className={`mx-auto max-w-4xl px-4 pt-6 sm:px-8 ${imageSrc ? 'pb-32 sm:pb-40' : 'pb-16 sm:pb-20'}`}>
+                    <Link
+                        href="/events"
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium uppercase tracking-wide text-white/80 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-                    </svg>
-                    All events
-                </Link>
-
-                <article className="mt-8 grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-14">
-                    <div className="overflow-hidden rounded-2xl bg-zinc-100 md:self-start">
-                        {metadata?.poster?.imgix_url ? (
-                            <img className="h-auto w-full" src={metadata.poster.imgix_url} alt={`Poster for ${title}`} />
-                        ) : (
-                            <div className="aspect-[4/5]" />
-                        )}
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                        </svg>
+                        All events
+                    </Link>
+                    <div className="mt-8 flex items-start justify-between gap-4">
+                        <h1 className={`${displayFont.className} max-w-2xl text-5xl leading-none sm:text-7xl`}>{title}</h1>
+                        <ShareButton title={title} />
                     </div>
+                    {meta && <p className="mt-4 text-sm uppercase tracking-wider text-white/75">{meta}</p>}
+                </div>
+            </header>
 
-                    <div className="flex flex-col">
-                        {metadata?.category?.title && (
-                            <span className="mb-3 self-start rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">{metadata.category.title}</span>
-                        )}
-                        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-
-                        <dl className="mt-6 grid gap-4 border-y border-zinc-200 py-6 sm:grid-cols-2">
-                            {date && (
-                                <div>
-                                    <dt className="text-xs font-semibold uppercase tracking-widest text-red-700">Date</dt>
-                                    <dd className="mt-1 text-base">{date}</dd>
-                                </div>
-                            )}
-                            {metadata?.location && (
-                                <div>
-                                    <dt className="text-xs font-semibold uppercase tracking-widest text-red-700">Location</dt>
-                                    <dd className="mt-1 text-base">{metadata.location}</dd>
-                                </div>
-                            )}
-                        </dl>
-
-                        {metadata?.content && (
-                            // markdown HTML authored by the team in Cosmic (trusted source)
-                            // <div
-                            //     className="mt-6 max-w-prose space-y-4 text-base leading-relaxed text-zinc-700 [&_a]:text-red-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"
-                            //     dangerouslySetInnerHTML={{ __html: metadata.content }}
-                            // />
-                            <MDXRemote source={metadata.content} />
-                        )}
+            <div className="mx-auto max-w-4xl px-4 pb-16 sm:px-8">
+                {/* flow-root stops the image's negative margin from collapsing into the article,
+                    which would drag the whole panel up over the banner instead of just the image */}
+                <article className="flow-root border-x border-b border-[#a51c24]/60 bg-[#f4f4f4] px-5 pb-12 sm:px-12">
+                    {imageSrc && (
+                        // pulled up so the image straddles the banner edge, like the mockup
+                        <div className="relative -mt-24 mx-auto max-w-md border-4 border-[#a51c24] bg-zinc-900 sm:-mt-32">
+                            <img src={imageSrc} alt={`Image for ${title}`} className="h-auto w-full" />
+                        </div>
+                    )}
+                    <div className="mx-auto max-w-xl pt-12">
+                        <PostContent content={metadata?.content} />
                     </div>
                 </article>
+
+                {otherPosts.length > 0 && (
+                    <section aria-labelledby="other-posts" className="mt-10">
+                        <h2 id="other-posts" className="text-lg text-zinc-900">Other Posts</h2>
+                        <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {otherPosts.map((p: { slug: string; title: string; metadata?: { post_name?: string; poster?: { imgix_url?: string } } }, i: number) => (
+                                <li key={p.slug} className={OTHER_POST_VISIBILITY[i]}>
+                                    <OtherPostCard
+                                        href={`/events/${p.slug}`}
+                                        title={p.metadata?.post_name || p.title}
+                                        imageSrc={p.metadata?.poster?.imgix_url}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
             </div>
         </main>
     );
