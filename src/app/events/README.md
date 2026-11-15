@@ -4,6 +4,8 @@
 
 Cosmic returns only published posts by default, so drafts stay hidden. Categories (Halftime Shows, Competitions, Community Performances, Others) are `categories` objects linked through the `category` field and expanded with `depth(1)`.
 
+Filter chips above the grid link to `/events?category=<slug>`. The page loads the category list from Cosmic, then queries posts by that category's ID. A missing or unknown `category` shows all posts, and an empty category shows a "No posts in this category yet" message.
+
 The `[slug]` page reads the slug from the URL, queries Cosmic for that event (limited to one result), and shows the same event details with a link back to `/events`. Both pages use the shared Cosmic client in `src/lib/cosmic.ts`, configured with environment variables.
 
 The current styling is a minimal placeholder until the designers deliver the final page design. Dates are formatted by `formatEventDate.ts`. Missing posters, locations, categories, or content are skipped instead of crashing the page. See `testing.md` at the repo root for the manual test checklist.
