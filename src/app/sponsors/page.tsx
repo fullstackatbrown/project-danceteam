@@ -1,7 +1,10 @@
 import { getSponsors } from '@/lib/sponsor';
+import { getSponsorsPage } from '@/lib/sponsors-page';
 
 export default async function SponsorsPage() {
     const sponsors = await getSponsors();
+    const pageInfo = await getSponsorsPage();
+    const deckUrl = pageInfo?.metadata.deck_url;
 
     return (
         <main className="content-width flex flex-col gap-16 py-16">
@@ -59,15 +62,17 @@ export default async function SponsorsPage() {
                     >
                         Contact Us
                     </a>
-                    {/* TODO: replace # with the sponsorship deck link */}
-                    <a
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-fit rounded-full border border-zinc-600 px-6 py-3 text-white hover:border-zinc-400"
-                    >
-                        View Sponsorship Deck
-                    </a>
+                    {/* deck link comes from the Sponsors Page object in Cosmic */}
+                    {deckUrl && (
+                        <a
+                            href={deckUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-fit rounded-full border border-zinc-600 px-6 py-3 text-white hover:border-zinc-400"
+                        >
+                            View Sponsorship Deck
+                        </a>
+                    )}
                 </div>
             </section>
         </main>
