@@ -16,6 +16,7 @@
   --color-brand-red: #b4121b;
   --color-brand-brown: #4e3629;
   --color-cream: #f4efe6;
+  --color-sand: #e9e1d4;
 }
 
 @media (prefers-color-scheme: dark) {
