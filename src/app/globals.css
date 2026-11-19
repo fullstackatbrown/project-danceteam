@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bebas-neue);
+
+  /* Brand colors from the Figma design */
+  --color-brand-red: #b4121b;
+  --color-brand-brown: #4e3629;
+  --color-cream: #f4efe6;
 }
 
 @media (prefers-color-scheme: dark) {
