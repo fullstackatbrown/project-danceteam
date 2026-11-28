@@ -29,6 +29,6 @@ export function getEmbedUrl(id: string): string {
     return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
 }
 
-export function getThumbnailUrl(id: string): string {
-    return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+export function getThumbnailUrl(id: string, quality: "hqdefault" | "maxresdefault" = "hqdefault"): string {
+    return `https://img.youtube.com/vi/${id}/${quality}.jpg`;
 }
