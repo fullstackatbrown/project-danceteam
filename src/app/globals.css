@@ -32,3 +32,13 @@ body {
   margin-inline: auto;
   padding-inline: 2rem;
 }
+
+@theme {
+  --color-b-red: #b70019;
+  --color-b-brown: #4e3629;
+  --color-b-paper: #f4f0e8;
+  --color-b-ink: #2e241f;
+  --color-b-stone: #e6ded2;
+  --color-b-muted: #71665f;
+  --color-b-line: #ccc3b9;
+}
