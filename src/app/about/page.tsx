@@ -70,19 +70,26 @@ export default async function About() {
         </div>
       </section>
 
-      {/* Support the team */}
-      <section className="content-width pb-24">
-        <div className="flex flex-col gap-6 border-t border-zinc-300 pt-12 md:flex-row md:items-start md:justify-between">
-          <div className="flex flex-col gap-3">
-            <h2 className="font-display text-4xl md:text-5xl">Support the Team</h2>
-            <Paragraphs text={content.join_text} className="max-w-xl text-sm leading-6 text-zinc-600" />
+      {/* Support the team
+          Phone: full-width sand-colored block, button under the text.
+          Laptop (md+): same cream as the page, divider line, button on the right. */}
+      <section className="bg-sand py-12 md:bg-transparent md:pt-0 md:pb-24">
+        <div className="content-width">
+          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:border-t md:border-zinc-300 md:pt-12">
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-semibold uppercase tracking-wide text-brand-red">
+                Support
+              </span>
+              <h2 className="font-display text-4xl md:text-5xl">Support the Team</h2>
+              <Paragraphs text={content.join_text} className="max-w-xl text-sm leading-6 text-zinc-600" />
+            </div>
+            <Link
+              href="/events"
+              className="inline-flex w-fit shrink-0 items-center gap-3 bg-brand-red px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:px-5 md:py-3"
+            >
+              Find Our Performances <FiArrowUpRight />
+            </Link>
           </div>
-          <Link
-            href="/events"
-            className="inline-flex w-fit shrink-0 items-center gap-2 bg-brand-red px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90"
-          >
-            Find Our Performances <FiArrowUpRight />
-          </Link>
         </div>
       </section>
     </main>
