@@ -21,7 +21,7 @@ export default function PhotoCarousel({ slides }: { slides: HeroSlide[] }) {
       <img
         src={current.image!.imgix_url}
         alt={current.alt_text ?? ""}
-        className="h-full w-full object-cover opacity-40"
+        className="h-full w-full object-cover md:opacity-40"
       />
       {photos.length > 1 && (
         <div className="absolute bottom-4 right-4 flex gap-2">
