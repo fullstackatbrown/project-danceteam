@@ -4,5 +4,7 @@ export interface SponsorsPage {
     title: string;
     metadata: {
         deck_url?: string;
+        hero_image?: { url: string; imgix_url: string };
+        description?: string;
     };
 }
