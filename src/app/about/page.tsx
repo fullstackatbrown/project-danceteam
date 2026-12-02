@@ -28,7 +28,7 @@ export default async function About() {
   const content = { ...fallback, ...about?.metadata };
 
   return (
-    <main className="flex-1 bg-cream text-zinc-900">
+    <main className="flex-1 bg-cream text-ink">
       {/* Hero: dark banner with the page title */}
       <section className="relative overflow-hidden bg-zinc-950">
         {content.image && (
@@ -59,8 +59,8 @@ export default async function About() {
 
         <div className="flex flex-col gap-4">
           <h2 className="font-display text-4xl md:text-5xl">Brown Dance Team</h2>
-          <Paragraphs text={content.intro} className="text-lg text-zinc-800" />
-          <Paragraphs text={content.mission} className="text-sm leading-6 text-zinc-600" />
+          <Paragraphs text={content.intro} className="text-lg text-ink" />
+          <Paragraphs text={content.mission} className="text-sm leading-6 text-ink" />
           <Link
             href="/team"
             className="mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold uppercase tracking-wide text-brand-red hover:underline"
@@ -75,13 +75,13 @@ export default async function About() {
           Laptop (md+): same cream as the page, divider line, button on the right. */}
       <section className="bg-sand py-12 md:bg-transparent md:pt-0 md:pb-24">
         <div className="content-width">
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:border-t md:border-zinc-300 md:pt-12">
+          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:border-t md:border-divider md:pt-12">
             <div className="flex flex-col gap-3">
               <span className="text-xs font-semibold uppercase tracking-wide text-brand-red">
                 Support
               </span>
               <h2 className="font-display text-4xl md:text-5xl">Support the Team</h2>
-              <Paragraphs text={content.join_text} className="max-w-xl text-sm leading-6 text-zinc-600" />
+              <Paragraphs text={content.join_text} className="max-w-xl text-sm leading-6 text-ink" />
             </div>
             <Link
               href="/events"

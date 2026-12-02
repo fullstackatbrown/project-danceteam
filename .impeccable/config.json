@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-02T04:31:16.420Z",
+        "reason": "Body font specified in the team's Figma design; user supplied it from Figma"
+      }
+    ]
+  }
+}

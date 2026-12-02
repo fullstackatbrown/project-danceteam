@@ -8,15 +8,17 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-bebas-neue);
 
-  /* Brand colors from the Figma design */
-  --color-brand-red: #b4121b;
+  /* Brand colors from the Figma design (hex codes taken from Figma) */
+  --color-brand-red: #b70019;
   --color-brand-brown: #4e3629;
-  --color-cream: #f4efe6;
-  --color-sand: #e9e1d4;
+  --color-cream: #f4f0e8;
+  --color-sand: #e6ded2;
+  --color-ink: #2e241f; /* body and heading text */
+  --color-divider: #ccc3b9; /* thin divider lines */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -29,7 +31,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 /* site-wide max content width */
