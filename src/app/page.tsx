@@ -46,7 +46,7 @@ export default async function Home() {
   const galleryImage = slides.at(-1)?.image?.imgix_url;
 
   return (
-    <main className="flex flex-col bg-white text-zinc-900">
+    <main className="flex flex-col bg-white text-ink">
       {/* Hero
           Phone: title on a brown block, photo underneath.
           Laptop (md+): photo fills the whole hero, title sits on top of it. */}
@@ -87,9 +87,9 @@ export default async function Home() {
         </div>
 
         {upcoming.length === 0 ? (
-          <p className="text-zinc-600">No upcoming events right now. Check back soon!</p>
+          <p className="text-ink">No upcoming events right now. Check back soon!</p>
         ) : (
-          <ul className="flex flex-col border-t border-zinc-200">
+          <ul className="flex flex-col border-t border-divider">
             {upcoming.map((event) => {
               const date = eventDateParts(event.metadata.date_posted);
               // Strip HTML tags and markdown symbols (#, *, >) for a plain one-line preview.
@@ -98,7 +98,7 @@ export default async function Home() {
                 .replace(/[#*>_`]/g, "")
                 .trim();
               return (
-                <li key={event.id} className="border-b border-zinc-200">
+                <li key={event.id} className="border-b border-divider">
                   <Link
                     href={`/events/${event.slug}`}
                     className="group flex items-start gap-6 py-5"
@@ -111,12 +111,12 @@ export default async function Home() {
                     )}
                     <div className="flex min-w-0 flex-1 flex-col gap-1">
                       {event.metadata.location && (
-                        <span className="text-xs text-zinc-500">{event.metadata.location}</span>
+                        <span className="text-xs text-ink">{event.metadata.location}</span>
                       )}
                       <span className="font-display text-2xl leading-tight group-hover:text-brand-red">
                         {event.metadata.post_name || event.title}
                       </span>
-                      {excerpt && <p className="line-clamp-1 text-sm text-zinc-600">{excerpt}</p>}
+                      {excerpt && <p className="line-clamp-1 text-sm text-ink">{excerpt}</p>}
                     </div>
                     <FiArrowUpRight className="mt-1 shrink-0 text-brand-red" />
                   </Link>
@@ -144,7 +144,7 @@ export default async function Home() {
                       />
                     )}
                   </div>
-                  <span className="flex items-center justify-between border-b border-zinc-300 pb-2 font-display text-2xl group-hover:text-brand-red">
+                  <span className="flex items-center justify-between border-b border-divider pb-2 font-display text-2xl group-hover:text-brand-red">
                     {label} <FiArrowUpRight className="text-base text-brand-red" />
                   </span>
                 </Link>
@@ -171,7 +171,7 @@ export default async function Home() {
 
       {/* Sponsor logos */}
       {sponsors.length > 0 && (
-        <section className="bg-cream py-10">
+        <section className="bg-sand py-10">
           <ul className="content-width flex flex-wrap items-center justify-between gap-8">
             {sponsors.map((sponsor) => {
               const logo = sponsor.metadata.logo ? (
