@@ -4,6 +4,5 @@ export type Video = {
     title: string;
     metadata: {
         youtube_url: string;
-        subtitle: string;
     };
 }
