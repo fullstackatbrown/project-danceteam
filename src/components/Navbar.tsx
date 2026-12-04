@@ -18,11 +18,11 @@ export default function Navbar() {
 
   return (
     <nav className="border-b border-zinc-200 py-4 dark:border-zinc-800">
-      <div className="content-width flex items-center justify-between">
+      <div className="content-width flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <Link href="/" className="text-lg font-semibold tracking-tight">
           Brown Dance Team
         </Link>
-        <ul className="flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
           {links.map(({ href, label }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (

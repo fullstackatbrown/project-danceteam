@@ -44,7 +44,7 @@ export default async function GalleryPage() {
             <img
               src={HERO_IMAGE}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover object-[70%_center] [image-rendering:pixelated] sm:inset-auto sm:top-[-49px] sm:left-[3.3%] sm:h-auto sm:w-[120.6%] sm:max-w-none"
+              className="absolute inset-0 h-full w-full object-cover object-[70%_center] [image-rendering:pixelated] sm:inset-auto sm:top-[-49px] sm:left-[3.3%] sm:aspect-[952/218] sm:h-auto sm:min-h-[calc(100%+49px)] sm:w-[120.6%] sm:max-w-none sm:object-[left_top]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1a100c]/90 via-[#1a100c]/75 via-40% to-transparent to-62%" />
           </>
