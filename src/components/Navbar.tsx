@@ -39,7 +39,7 @@ export default function Navbar() {
       {/* call-to-action: shorter label on mobile */}
       <Link
         href="/sponsors"
-        className="flex items-center underline-offset-4 hover:underline pl-[1vw] pr-[3vw] text-[3.9vw] md:pl-0 md:pr-8 md:text-[2.7vw] lg:text-[clamp(26px,2.7vw,28px)] xl:pr-16.75 xl:text-[28px]"
+        className="flex items-center underline-offset-4 hover:underline [text-shadow:0_3px_4px_rgb(0_0_0/0.9)] pl-[1vw] pr-[3vw] text-[3.9vw] md:pl-0 md:pr-8 md:text-[2.7vw] lg:text-[clamp(26px,2.7vw,28px)] xl:pr-16.75 xl:text-[28px]"
       >
         <span className="lg:hidden">Sponsors</span>
         <span className="hidden lg:inline">Support the Team</span>
