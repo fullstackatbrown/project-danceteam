@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 import { getAboutPage } from "@/lib/about-page";
+import PageBanner from "@/components/PageBanner";
 
 // Shown until the `about-page` object exists in Cosmic.
 const fallback = {
@@ -29,21 +30,7 @@ export default async function About() {
 
   return (
     <main className="flex-1 bg-cream text-ink">
-      {/* Hero: dark banner with the page title */}
-      <section className="relative overflow-hidden bg-zinc-950">
-        {content.image && (
-          <img
-            src={content.image.imgix_url}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-40"
-          />
-        )}
-        <div className="content-width relative py-16 md:py-20">
-          <h1 className="font-display text-5xl text-white md:text-7xl">
-            {content.heading}
-          </h1>
-        </div>
-      </section>
+      <PageBanner title={content.heading} imageSrc={content.image?.imgix_url} />
 
       {/* Photo + team introduction */}
       <section className="content-width grid gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">

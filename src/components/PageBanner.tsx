@@ -4,10 +4,10 @@ import { displayFont } from "@/lib/fonts";
 // Without an image the banner is plain brown.
 export default function PageBanner({ title, imageSrc }: { title: string; imageSrc?: string | null }) {
   return (
-    <header className="relative h-[206fpx] overflow-hidden bg-b-brown md:h-[264px]">
+    <header className="relative flex h-[206px] items-center overflow-hidden bg-b-brown md:h-[264px]">
       {imageSrc && (
         <>
-          <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
           {/* dark on the left (behind the title), clear on the right */}
           <div
             aria-hidden
@@ -15,8 +15,8 @@ export default function PageBanner({ title, imageSrc }: { title: string; imageSr
           />
         </>
       )}
-      <div className="relative mx-auto max-w-[1440px] px-6 pt-[72px] md:px-20 md:pt-[88px]">
-        <h1 className={`${displayFont.className} text-[62px] leading-none text-white md:text-[88px]`}>
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 md:px-20">
+        <h1 className={`${displayFont.className} max-w-[90%] text-[62px] leading-none text-white md:max-w-[80%] md:text-[88px]`}>
           {title}
         </h1>
       </div>
