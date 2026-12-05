@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
 }
 
 @theme inline {
@@ -12,9 +12,7 @@
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-bebas-neue);
 
-  /* Brand colors from the Figma design (hex codes taken from Figma) */
-  --color-brand-red: #b70019;
-  --color-brand-brown: #4e3629;
+  /* TODO: old color names, still used by some pages */
   --color-cream: #f4f0e8;
   --color-sand: #e6ded2;
   --color-ink: #2e241f; /* body and heading text */
@@ -25,6 +23,21 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   "-text" are intended for text;
+   the rest can go on any property (bg-*, text-*, border-*)
+   ------------------------------------------------------------------ */
+@theme {
+  --color-brand-red: #b70019;
+  --color-brand-red-dark: #7e0000;
+  --color-brand-brown: #4e3629;     /* dark brown */
+  --color-stone: #e6ded2;           /* lighter brown stone */
+
+  --color-body-text: #000000;
+  --color-title-text: #2e241f;      /* title black*/
+  --color-muted-text: #d2c8c0;      /* text lighter brown */
 }
 
 /* site-wide max content width */
