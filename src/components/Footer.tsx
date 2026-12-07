@@ -52,7 +52,7 @@ export default function Footer() {
               <li key={label}>
                 <Link
                   href={href}
-                  className="inline-flex items-center gap-1 underline-offset-4 hover:underline font-display text-xs uppercase tracking-wide text-white/80 md:font-sans md:text-sm md:normal-case md:tracking-normal md:text-white"
+                  className="inline-flex items-center gap-1 underline-offset-4 hover:underline font-display text-xs uppercase tracking-wide text-white md:font-sans md:text-sm md:normal-case md:tracking-normal md:text-white"
                 >
                   {label}
                   {arrow && <FiArrowUpRight aria-hidden className="h-3 w-3" />}
@@ -62,11 +62,11 @@ export default function Footer() {
           </ul>
         </div>
 
-        <hr className="mb-8 mt-10 border-white/60 md:mb-[60px] md:mt-[60px]" />
+        <hr className="mb-8 mt-10 border-white md:mb-[60px] md:mt-[60px]" />
 
         {/* bottom row: location + socials */}
         <div className="flex items-center justify-between">
-          <span className="font-display text-xs uppercase tracking-wide text-white/80 md:font-sans md:text-xs md:normal-case md:tracking-normal md:text-white">
+          <span className="font-display text-xs uppercase tracking-wide text-white md:font-sans md:text-xs md:normal-case md:tracking-normal md:text-white">
             Providence, Rhode Island
           </span>
           <ul className="flex items-center gap-6 md:gap-8">
