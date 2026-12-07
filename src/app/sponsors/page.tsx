@@ -1,13 +1,6 @@
 import { getSponsors } from '@/lib/sponsor';
 import { getSponsorsPage } from '@/lib/sponsors-page';
 
-// colors from the Figma design
-const RED = 'bg-[#B5121B]';
-const BROWN_BG = 'bg-[#4A3428]';
-const BROWN_TEXT = 'text-[#4A3428]';
-const CREAM = 'bg-[#F3EEE7]';
-const BEIGE = 'bg-[#E8DDD1]';
-
 export default async function SponsorsPage() {
     const sponsors = await getSponsors();
     const pageInfo = await getSponsorsPage();
@@ -23,25 +16,25 @@ export default async function SponsorsPage() {
                 style={heroImage ? { backgroundImage: `url(${heroImage})` } : undefined}
             >
                 <div className="absolute inset-0 bg-black/50" />
-                <h1 className="content-width relative text-4xl font-bold uppercase tracking-tight text-white md:text-6xl">
+                <h1 className="content-width relative font-display text-5xl uppercase leading-none text-white md:text-7xl">
                     Our Partners
                 </h1>
             </section>
 
             {/* Sponsor logo grid */}
-            <section className={`${CREAM} py-10 md:py-16`}>
+            <section className="bg-b-paper py-10 md:py-16">
                 <div className="content-width">
                     {sponsors.length === 0 ? (
-                        <p className={`${BROWN_TEXT} text-center`}>Sponsors coming soon.</p>
+                        <p className="text-center text-b-muted">Sponsors coming soon.</p>
                     ) : (
-                        <ul className="grid grid-cols-2 border-l border-t border-zinc-300">
+                        <ul className="grid grid-cols-2 border-l border-t border-b-line">
                             {sponsors.map((sponsor) => (
-                                <li key={sponsor.id} className="border-b border-r border-zinc-300 bg-white">
+                                <li key={sponsor.id} className="border-b border-r border-b-line bg-white">
                                     <a
                                         href={sponsor.metadata.website}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex h-20 items-center justify-center p-4 md:h-28"
+                                        className="flex h-24 items-center justify-center p-6 md:h-44 md:p-12"
                                     >
                                         {sponsor.metadata.logo && (
                                             // eslint-disable-next-line @next/next/no-img-element
@@ -60,22 +53,19 @@ export default async function SponsorsPage() {
             </section>
 
             {/* Support the team */}
-            <section className={`${BEIGE} py-10 md:py-16`}>
+            <section className="bg-b-stone py-10 md:py-16">
                 <div className="content-width grid gap-8 md:grid-cols-2 md:items-center">
                     <div className="flex flex-col items-start gap-4">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#B5121B]">
-                            Partnerships
-                        </span>
-                        <h2 className={`${BROWN_TEXT} text-3xl font-bold uppercase tracking-tight md:text-4xl`}>
+                        <h2 className="font-display text-4xl uppercase leading-none text-b-ink md:text-5xl">
                             Support the Team
                         </h2>
-                        {description && <p className="max-w-md text-zinc-600">{description}</p>}
+                        {description && <p className="max-w-md text-sm text-b-muted">{description}</p>}
                         {deckUrl && (
                             <a
                                 href={deckUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`${RED} flex w-full items-center justify-between gap-6 px-5 py-3 text-sm font-semibold uppercase text-white sm:w-fit`}
+                                className="flex w-full items-center justify-between gap-6 bg-b-red px-5 py-3 text-sm font-semibold uppercase text-white transition hover:bg-brand-red-dark sm:w-fit"
                             >
                                 View Proposal <span aria-hidden="true">↗</span>
                             </a>
@@ -87,15 +77,12 @@ export default async function SponsorsPage() {
                             href={deckUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`${BROWN_BG} flex flex-col gap-3 p-8 text-white transition hover:opacity-90`}
+                            className="flex flex-col gap-6 bg-b-brown p-8 text-white transition hover:opacity-90 md:py-12"
                         >
-                            <span className="text-xs uppercase tracking-wider text-zinc-300">
-                                Brown Dance Team
+                            <span className="font-display text-4xl uppercase leading-none md:text-5xl">
+                                Partner with us!
                             </span>
-                            <span className="text-3xl font-bold uppercase leading-tight tracking-tight">
-                                Partnership<br />Proposal
-                            </span>
-                            <span className="mt-4 text-sm text-zinc-300">View document ↗</span>
+                            <span className="text-sm text-muted-text">View document ↗</span>
                         </a>
                     )}
                 </div>
