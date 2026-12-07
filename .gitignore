@@ -42,3 +42,9 @@ next-env.d.ts
 
 # vscode
 .vscode/*
+
+# agents files
+agents/
+.claude
+AGENTS.md 
+CLAUDE.md

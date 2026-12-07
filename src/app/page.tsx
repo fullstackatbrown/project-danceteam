@@ -1,79 +1,203 @@
-import Image from "next/image";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
+import { getHomepage } from "@/lib/homepage";
+import { getAllPosts } from "@/lib/post";
+import { getSponsors } from "@/lib/sponsor";
+import { eventDateParts } from "@/app/events/formatEventDate";
+import PhotoCarousel from "@/components/PhotoCarousel";
 
-export default function Home() {
+// Shown until the `homepage` object exists in Cosmic.
+const fallback = {
+  hero_title: "Brown Dance Team",
+  hero_tagline: "Placeholder tagline.",
+  intro_text: "Placeholder: one or two sentences about the team.",
+};
+
+// The three category cards. `slug` matches the categories in Cosmic,
+// so each card opens the Events page filtered to that category.
+const categoryCards = [
+  { slug: "halftime-shows", label: "Halftime Shows" },
+  { slug: "competitions", label: "Competitions" },
+  { slug: "community-performances", label: "Community Performances" },
+];
+
+export default async function Home() {
+  const [homepage, posts, sponsors] = await Promise.all([
+    getHomepage(),
+    getAllPosts(),
+    getSponsors(),
+  ]);
+  const content = { ...fallback, ...homepage?.metadata };
+  const slides = (content.hero_slides ?? []).filter((s) => s.image);
+
+  // Events dated today or later, soonest first.
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = posts
+    .filter((p) => p.metadata.date_posted >= today)
+    .sort((a, b) => a.metadata.date_posted.localeCompare(b.metadata.date_posted))
+    .slice(0, 3);
+
+  // Each category card shows the poster from that category's newest post.
+  const categoryImage = (slug: string) =>
+    posts.find((p) => p.metadata.category?.slug === slug && p.metadata.poster)?.metadata
+      .poster?.imgix_url;
+
+  // The gallery banner reuses the last hero photo for now.
+  const galleryImage = slides.at(-1)?.image?.imgix_url;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-white font-sans">
-      <main className="flex flex-1 content-width flex-col items-center justify-between py-32 sm:items-start">
-        <Image
-          className="h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="flex flex-col bg-white text-ink">
+      {/* Hero
+          Phone: title on a brown block, photo underneath.
+          Laptop (md+): photo fills the whole hero, title sits on top of it. */}
+      <section className="relative flex flex-col bg-brand-brown text-white md:min-h-[70vh] md:justify-end md:bg-zinc-950">
+        <div className="content-width relative z-10 flex items-end justify-between gap-6 py-10 md:flex-col md:items-start md:py-16">
+          <h1 className="font-display text-6xl leading-[0.9] md:max-w-md md:text-9xl">
+            {content.hero_title}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950"
+          <div className="flex max-w-[10rem] flex-col gap-3 md:max-w-md">
+            <p className="text-xs uppercase tracking-wide text-white/80 md:text-sm">
+              {content.hero_tagline}
+            </p>
+            <Link
+              href="/events"
+              className="inline-flex w-fit items-center gap-2 border-b border-white pb-1 text-xs font-semibold uppercase tracking-wide md:text-sm"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Upcoming Events <FiArrowUpRight />
+            </Link>
+          </div>
         </div>
+        {slides.length > 0 && (
+          <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
+            <PhotoCarousel slides={slides} />
+          </div>
+        )}
+      </section>
 
-        {/* Dont pay attention, just me testing the Cosmic JS events page and API. Click to visit the events page */}
-
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <Link href={"/events"} className="text-lg font-semibold leading-8 text-zinc-600">
-            Click here to visit the events page
+      {/* Upcoming events */}
+      <section className="content-width grid gap-10 py-16 md:grid-cols-[1fr_2fr] md:py-24">
+        <div className="flex flex-col gap-4">
+          <h2 className="font-display text-5xl leading-none">Upcoming Events</h2>
+          <Link
+            href="/events"
+            className="inline-flex w-fit items-center gap-2 text-sm font-semibold uppercase tracking-wide text-brand-red hover:underline"
+          >
+            View All Events <FiArrowUpRight />
           </Link>
         </div>
 
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        {upcoming.length === 0 ? (
+          <p className="text-ink">No upcoming events right now. Check back soon!</p>
+        ) : (
+          <ul className="flex flex-col border-t border-divider">
+            {upcoming.map((event) => {
+              const date = eventDateParts(event.metadata.date_posted);
+              // Strip HTML tags and markdown symbols (#, *, >) for a plain one-line preview.
+              const excerpt = event.metadata.content
+                ?.replace(/<[^>]+>/g, " ")
+                .replace(/[#*>_`]/g, "")
+                .trim();
+              return (
+                <li key={event.id} className="border-b border-divider">
+                  <Link
+                    href={`/events/${event.slug}`}
+                    className="group flex items-start gap-6 py-5"
+                  >
+                    {date && (
+                      <div className="flex w-12 shrink-0 flex-col items-center text-brand-red">
+                        <span className="font-display text-3xl leading-none">{date.day}</span>
+                        <span className="text-xs uppercase">{date.month}</span>
+                      </div>
+                    )}
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                      {event.metadata.location && (
+                        <span className="text-xs text-ink">{event.metadata.location}</span>
+                      )}
+                      <span className="font-display text-2xl leading-tight group-hover:text-brand-red">
+                        {event.metadata.post_name || event.title}
+                      </span>
+                      {excerpt && <p className="line-clamp-1 text-sm text-ink">{excerpt}</p>}
+                    </div>
+                    <FiArrowUpRight className="mt-1 shrink-0 text-brand-red" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      {/* Category cards */}
+      <section className="bg-cream py-16">
+        <ul className="content-width grid gap-6 sm:grid-cols-3">
+          {categoryCards.map(({ slug, label }) => {
+            const image = categoryImage(slug);
+            return (
+              <li key={slug}>
+                <Link href={`/events?category=${slug}`} className="group flex flex-col gap-3">
+                  <div className="aspect-[4/3] overflow-hidden bg-zinc-300">
+                    {image && (
+                      <img
+                        src={image}
+                        alt=""
+                        className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+                      />
+                    )}
+                  </div>
+                  <span className="flex items-center justify-between border-b border-divider pb-2 font-display text-2xl group-hover:text-brand-red">
+                    {label} <FiArrowUpRight className="text-base text-brand-red" />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Photo gallery banner */}
+      <Link href="/gallery" className="group relative flex min-h-[50vh] items-end bg-zinc-950">
+        {galleryImage && (
+          <img
+            src={galleryImage}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-50 transition-opacity group-hover:opacity-60"
+          />
+        )}
+        <div className="content-width relative flex items-center gap-3 py-12 text-white">
+          <h2 className="font-display text-5xl md:text-6xl">Photo Gallery</h2>
+          <FiArrowUpRight className="text-2xl" />
         </div>
-      </main>
-    </div>
+      </Link>
+
+      {/* Sponsor logos */}
+      {sponsors.length > 0 && (
+        <section className="bg-sand py-10">
+          <ul className="content-width flex flex-wrap items-center justify-between gap-8">
+            {sponsors.map((sponsor) => {
+              const logo = sponsor.metadata.logo ? (
+                <img
+                  src={sponsor.metadata.logo.imgix_url}
+                  alt={sponsor.title}
+                  className="h-10 w-auto object-contain grayscale"
+                />
+              ) : (
+                <span className="font-semibold">{sponsor.title}</span>
+              );
+              return (
+                <li key={sponsor.id}>
+                  {sponsor.metadata.website ? (
+                    <a href={sponsor.metadata.website} target="_blank" rel="noopener noreferrer">
+                      {logo}
+                    </a>
+                  ) : (
+                    logo
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </main>
   );
 }

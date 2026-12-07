@@ -20,6 +20,7 @@
 import Link from "next/link";
 import { getPerformances, getPhotoCount } from "../lib/images";
 import { bodyFont, displayFont } from "./fonts";
+import PageBanner from "@/components/PageBanner";
 
 // Banner background image; null renders a plain dark banner
 const HERO_IMAGE: string | null = "/gallery-hero.png";
@@ -38,21 +39,7 @@ export default async function GalleryPage() {
 
   return (
     <main className={`${bodyFont.className} flex-1 bg-[#f4f0e8] text-[#17140c]`}>
-      <header className="relative flex h-[204px] items-center overflow-hidden bg-[#1a100c] sm:h-[264px]">
-        {HERO_IMAGE && (
-          <>
-            <img
-              src={HERO_IMAGE}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover object-[70%_center] [image-rendering:pixelated] sm:inset-auto sm:top-[-49px] sm:left-[3.3%] sm:aspect-[952/218] sm:h-auto sm:min-h-[calc(100%+49px)] sm:w-[120.6%] sm:max-w-none sm:object-[left_top]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1a100c]/90 via-[#1a100c]/75 via-40% to-transparent to-62%" />
-          </>
-        )}
-        <h1 className={`${displayFont.className} relative px-6 text-[62px] leading-none text-white sm:px-20 sm:text-[88px]`}>
-          Photo Gallery
-        </h1>
-      </header>
+      <PageBanner title="Photo Gallery" imageSrc={HERO_IMAGE} />
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-8 px-6 pt-6 pb-7 sm:grid-cols-3 sm:gap-x-7 sm:gap-y-[34px] sm:px-20 sm:pt-20 sm:pb-[84px]">
         {performances.map((performance, i) => (
