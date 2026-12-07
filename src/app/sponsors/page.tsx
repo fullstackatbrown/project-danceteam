@@ -41,7 +41,7 @@ export default async function SponsorsPage() {
                                             <img
                                                 src={sponsor.metadata.logo.imgix_url}
                                                 alt={`${sponsor.title} logo`}
-                                                className="h-full w-full object-contain mix-blend-multiply"
+                                                className="h-full max-h-12 w-auto max-w-[50%] object-contain mix-blend-multiply md:max-h-16"
                                             />
                                         )}
                                     </a>
