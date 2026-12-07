@@ -9,6 +9,7 @@ import { notFound } from 'next/navigation';
 import MasonryGrid from './MasonryGrid';
 import { toMarkdown } from './excerpt';
 import MarkdownExcerpt from './MarkdownExcerpt';
+import { categoriesFromMetafields, categoryLabel } from './categories';
 
 
 // Banner background image; null renders a plain black banner until the photo is added
@@ -20,22 +21,21 @@ const orEmpty = (err: { status?: number }) => { if (err?.status === 404) return 
 export default async function EventsPage({ searchParams }: PageProps<'/events'>){
     const { category } = await searchParams;
     try {
-        const { objects: allCategories } = await Promise.resolve(cosmic.objects
-        .find({ type: 'categories' })
-        .props('id,slug,title'))
-        .catch(orEmpty);
+        // Category options come from the `category` select on the `posts` type.
+        // If they can't be loaded, the page still shows all posts, just without filters.
+        const postsType = await Promise.resolve(cosmic.objectTypes.findOne('posts'))
+        .catch((err) => { console.error('Error fetching post categories:', err); return null; });
 
         // removing others from the categories list to avoid confusion with the "All" option
-        const categories = allCategories.filter((c) => c.slug !== 'others');
+        const categories = categoriesFromMetafields(postsType?.object_type?.metafields).filter((c) => c.slug !== 'others');
 
         // unknown or missing ?category= falls back to all posts
         const active = categories.find((c) => c.slug === category);
 
         const data = await Promise.resolve(cosmic.objects
-        .find({ type : 'posts', ...(active && { 'metadata.category': active.id }) })
+        .find({ type : 'posts', ...(active && { 'metadata.category': active.title }) })
         .props('title,slug,metadata,description,location')
-        .limit(50)
-        .depth(1))
+        .limit(50))
         .catch(orEmpty);
         
         console.log('EventsPage data(snapshot):', data.objects[0], '\nLength: ', data.total);
@@ -83,7 +83,7 @@ export default async function EventsPage({ searchParams }: PageProps<'/events'>)
                                 const card = {
                                     href: `/events/${event.slug}`,
                                     title: event.metadata?.post_name || event.title,
-                                    category: event.metadata?.category?.title,
+                                    category: categoryLabel(event.metadata?.category),
                                     date: formatEventDate(event.metadata?.date_posted),
                                     excerpt: excerpt ? <MarkdownExcerpt source={excerpt} /> : undefined,
                                 };

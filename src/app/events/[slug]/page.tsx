@@ -8,6 +8,7 @@ import { bodyFont, displayFont } from "../fonts";
 import PostContent from "./PostContent";
 import OtherPostCard from "./OtherPostCard";
 import ShareButton from "./ShareButton";
+import { categoryLabel } from "../categories";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -23,7 +24,6 @@ export default async function EventDetailPage({ params }: Props) {
     // Cosmic answers an empty result with a 404 error, so treat that as not found
     const data = await Promise.resolve(cosmic.objects
     .find({ type: 'posts', slug : slug})
-    .depth(1)
     .props('title,slug,metadata,description,location')
     .limit(1))
     .catch((err) => { if (err?.status === 404) return null; throw err; });
@@ -45,7 +45,7 @@ export default async function EventDetailPage({ params }: Props) {
 
     const { metadata } = event;
     const title = metadata?.post_name || event.title;
-    const meta = [metadata?.category?.title, formatEventDate(metadata?.date_posted), metadata?.location].filter(Boolean).join(' · ');
+    const meta = [categoryLabel(metadata?.category), formatEventDate(metadata?.date_posted), metadata?.location].filter(Boolean).join(' · ');
     const imageSrc: string | undefined = metadata?.poster?.imgix_url;
 
     return (

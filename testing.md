@@ -4,7 +4,7 @@ No automated test runner is set up yet (jest is the preferred stack per AGENTS.m
 
 ## Events pages (`/events`, `/events/[slug]`)
 
-The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (required), and `poster`, `location`, `content` (optional; `content` holds markdown, possibly wrapped in HTML by a rich-text field).
+The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (a select field storing the option text, e.g. "Competitions"; may be empty), and `poster`, `location`, `content` (optional; `content` holds markdown, possibly wrapped in HTML by a rich-text field).
 
 ### Key behaviors / invariants
 - `/events` lists published posts as cards linking to `/events/<slug>`. Draft posts never appear.
@@ -25,9 +25,13 @@ The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (r
 - A post with a poster renders `EventCardWithImage`; a post without one renders `EventCardText` (no empty image block).
 - Both cards show category · date, title, and a 3-line clamped excerpt; any missing piece is omitted.
 - The whole card is a link to `/events/<slug>`.
-- Masonry layout: 1 column (<640px), 2 (≥640px), 3 (≥1024px, max). Each post goes into the currently shortest column (image card ≈ 3 text cards), so newest posts stay near the top and gaps fill in; the 2nd column is offset down.
+- Masonry layout: 1 column (<640px), 2 (≥640px), 3 (≥1024px, max). Each post goes into the currently shortest column (image card ≈ 3 text cards), so newest posts stay near the top and gaps fill in. All columns start at the same top edge (no stagger); within a column each card sits directly under the previous one.
 - Resizing across 640px / 1024px reflows the columns without a reload.
 - Category filters are plain text (no boxes): "All Events" plus categories, active one red; stacked on mobile, one row from 640px.
+- Filter list comes from the `category` select's options on the `posts` type, minus "Others". Adding/renaming an option in Cosmic changes the filters without code changes.
+- `?category=halftime-shows` shows only posts whose select is "Halftime Shows"; a category with no posts shows "No posts in this category yet."; unknown `?category=` shows all posts with "All Events" active.
+- If the post type's options can't be loaded, the page still lists all posts (no filters) instead of 404ing.
+- Card and post page show the selected option's text as the category; posts with no category selected omit it.
 - Excerpts render markdown: `# H1` / `## h2` show as bold heading lines (smaller than the card title), `__bold__` is bold, `- item` is a bulleted list, `___bold italic___` works. No raw `#`, `__`, or `-` markers visible.
 - Works whether `content` is plain markdown or markdown wrapped in HTML (`<p># H1</p>`); line breaks are kept so each heading/list item stays on its own line.
 - Markdown links show as underlined text (no link nested inside the card link); images in content are not shown on cards.
@@ -49,6 +53,7 @@ The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (r
 - `npm run lint` and `npm run build` pass.
 
 ## Bug log
+- **Changed (Cosmic schema):** `category` moved from a linked `categories` object to a select field. Old code read `category.title` and filtered by object ID, so categories vanished from cards and filters. Now labels come from the select value and filters from the select's options. Regression check: set a post's category in Cosmic, confirm it shows on its card/post page and under its filter.
 - **Fixed:** on `/events/[slug]` with a poster, the whole gray content panel rose over the banner instead of only the image. Cause: the image's negative top margin collapsed through the `<article>`. Fix: `flow-root` on the article. Regression check: banner red stays visible on both sides of the image; the panel's side borders start at the banner's bottom edge.
 - **Fixed:** card excerpts showed raw markdown (`# H1 ## h2 __Bold__ - item`) on one line. Cause: `content` holds markdown (not HTML as assumed) and the excerpt helper collapsed newlines. Now newlines are preserved and excerpts render via `react-markdown`. Regression check: a post with headings, bold, and a list renders formatted on `/events`.
 - **Fixed:** `EventsPage(limit: number = 10)` received Next.js's props object, not a number, so `limit` was never `10`. The page now calls `.limit(10)` directly.

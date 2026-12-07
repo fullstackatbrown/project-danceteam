@@ -42,8 +42,7 @@ export default function MasonryGrid({ items }: { items: MasonryItem[] }) {
     return (
         <div className="flex items-start gap-6">
             {columns.map((column, i) => (
-                // every second column is pushed down for the staggered look
-                <ul key={i} className={`flex min-w-0 flex-1 flex-col gap-6 ${i % 2 === 1 ? 'mt-12' : ''}`}>
+                <ul key={i} className="flex min-w-0 flex-1 flex-col gap-6">
                     {column.map((item) => (
                         <li key={item.key}>{item.node}</li>
                     ))}
