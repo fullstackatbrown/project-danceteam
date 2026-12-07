@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import type { EventCardProps } from './EventCardText';
-import { displayFont } from './fonts';
+import type { PostCardProps } from './PostCardText';
+import { displayFont } from '../events/fonts';
 
-type Props = EventCardProps & { imageSrc: string };
+type Props = PostCardProps & { imageSrc: string };
 
 // Post card with an image on top: image, meta line, title, and a short excerpt.
-export default function EventCardWithImage({ href, title, category, date, excerpt, imageSrc }: Props) {
+export default function PostCardWithImage({ href, title, category, date, excerpt, imageSrc }: Props) {
     const meta = [category, date].filter(Boolean).join(' · ');
     return (
         <Link

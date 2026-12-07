@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { displayFont } from './fonts';
+import { displayFont } from '../events/fonts';
 
-export type EventCardProps = {
+export type PostCardProps = {
     href: string;
     title: string;
     category?: string;
@@ -11,7 +11,7 @@ export type EventCardProps = {
 };
 
 // Post card without an image: meta line, title, and a short excerpt.
-export default function EventCardText({ href, title, category, date, excerpt }: EventCardProps) {
+export default function PostCardText({ href, title, category, date, excerpt }: PostCardProps) {
     const meta = [category, date].filter(Boolean).join(' · ');
     return (
         <Link
