@@ -22,26 +22,26 @@ export default async function SponsorsPage() {
             </section>
 
             {/* Sponsor logo grid */}
-            <section className="bg-b-paper py-10 md:py-16">
+            <section className="bg-b-paper py-8 md:py-12">
                 <div className="content-width">
                     {sponsors.length === 0 ? (
                         <p className="text-center text-b-muted">Sponsors coming soon.</p>
                     ) : (
                         <ul className="grid grid-cols-2 border-l border-t border-b-line">
                             {sponsors.map((sponsor) => (
-                                <li key={sponsor.id} className="border-b border-r border-b-line bg-white">
+                                <li key={sponsor.id} className="h-16 border-b border-r border-b-line bg-white md:h-28">
                                     <a
                                         href={sponsor.metadata.website}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex h-24 items-center justify-center p-6 md:h-44 md:p-12"
+                                        className="flex h-full w-full items-center justify-center"
                                     >
                                         {sponsor.metadata.logo && (
                                             // eslint-disable-next-line @next/next/no-img-element
                                             <img
                                                 src={sponsor.metadata.logo.imgix_url}
                                                 alt={`${sponsor.title} logo`}
-                                                className="h-full max-h-12 w-auto max-w-[50%] object-contain mix-blend-multiply md:max-h-16"
+                                                className="h-6 w-20 object-contain mix-blend-multiply md:h-12 md:w-32"
                                             />
                                         )}
                                     </a>
