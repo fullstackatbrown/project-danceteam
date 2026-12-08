@@ -18,10 +18,11 @@ const fallback = {
 // The three category cards. `slug` matches the categories in Cosmic,
 // so each card opens the Events page filtered to that category.
 // The middle card is a tall (portrait) photo, like in the Figma.
+// `photo` is a temporary file in /public; without one, a post poster is used.
 const categoryCards = [
-  { slug: "halftime-shows", label: "Halftime Shows", portrait: false },
-  { slug: "competitions", label: "Competitions", portrait: true },
-  { slug: "community-performances", label: "Community Performances", portrait: false },
+  { slug: "halftime-shows", label: "Halftime Shows", portrait: false, photo: "/home/halftime-shows.png" },
+  { slug: "competitions", label: "Competitions", portrait: true, photo: "/home/competitions.png" },
+  { slug: "community-performances", label: "Community Performances", portrait: false, photo: "/home/halftime-shows.png" },
 ];
 
 export default async function Home() {
@@ -42,7 +43,7 @@ export default async function Home() {
     .sort((a, b) => a.metadata.date_posted.localeCompare(b.metadata.date_posted))
     .slice(0, 3);
 
-  // Each category card shows the poster from that category's newest post.
+  // Cards without a `photo` show the poster from that category's newest post.
   // `category` is a Cosmic dropdown that stores text like "Halftime Shows",
   // so turn it into a slug before comparing.
   const categoryImage = (slug: string) =>
@@ -152,8 +153,8 @@ export default async function Home() {
       {/* Category cards: wide photo, tall photo, wide photo */}
       <section className="bg-cream py-16">
         <ul className="content-width grid gap-8 sm:grid-cols-[3fr_2fr_3fr] sm:items-end">
-          {categoryCards.map(({ slug, label, portrait }) => {
-            const image = categoryImage(slug);
+          {categoryCards.map(({ slug, label, portrait, photo }) => {
+            const image = photo ?? categoryImage(slug);
             return (
               <li key={slug} className={portrait ? "w-2/3 sm:mx-auto sm:w-3/4" : undefined}>
                 <Link href={`/events?category=${slug}`} className="group flex flex-col gap-3">
