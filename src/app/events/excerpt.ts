@@ -24,3 +24,17 @@ export function toMarkdown(content: unknown): string {
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 }
+
+// One-line plain text of a post's content for list rows: markdown syntax removed,
+// e.g. "# Auditions\n__Open__ to all" -> "Auditions Open to all".
+export function toPlainText(content: unknown): string {
+    return toMarkdown(content)
+        .split('\n')
+        .map((line) => line.replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/, ''))
+        .join(' ')
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links -> their text
+        .replace(/(\*{1,3}|_{1,3}|~~|`)(\S(?:.*?\S)?)\1/g, '$2') // emphasis, strike, code
+        .replace(/\s+/g, ' ')
+        .trim();
+}
