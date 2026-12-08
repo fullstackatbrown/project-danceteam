@@ -6,6 +6,5 @@ export type TeamPhoto = {
     title: string;
     metadata: {
         image?: CosmicImage | null;
-        subtitle: string;
     };
 };  

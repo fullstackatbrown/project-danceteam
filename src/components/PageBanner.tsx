@@ -1,10 +1,10 @@
-import { displayFont } from "@/lib/fonts";
+import { titleFont } from "@/lib/fonts";
 
 // A team photo that fades to dark brown behind a big page title.
 // Without an image the banner is plain brown.
 export default function PageBanner({ title, imageSrc }: { title: string; imageSrc?: string | null }) {
   return (
-    <header className="relative flex h-[206px] items-center overflow-hidden bg-b-brown md:h-[264px]">
+    <header className="relative flex h-[206px] items-center overflow-hidden bg-brand-brown md:h-[264px]">
       {imageSrc && (
         <>
           <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
@@ -16,7 +16,7 @@ export default function PageBanner({ title, imageSrc }: { title: string; imageSr
         </>
       )}
       <div className="relative mx-auto w-full max-w-[1440px] px-6 md:px-20">
-        <h1 className={`${displayFont.className} max-w-[90%] text-[62px] leading-none text-white md:max-w-[80%] md:text-[88px]`}>
+        <h1 className={`${titleFont.className} max-w-[90%] text-[62px] leading-none text-white md:max-w-[80%] md:text-[88px]`}>
           {title}
         </h1>
       </div>
