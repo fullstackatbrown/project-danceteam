@@ -5,6 +5,8 @@ import { bodyFont, displayFont } from '../events/fonts';
 import { toMarkdown } from '../events/excerpt';
 import { categoryLabel } from '../events/categories';
 import type { Post } from '../events/types';
+import { isEvent } from '../events/postType';
+import { MAX_EVENTS } from '../events/paging';
 import PostCardText from './PostCardText';
 import PostCardWithImage from './PostCardWithImage';
 import MasonryGrid from './MasonryGrid';
@@ -16,7 +18,7 @@ export const dynamic = 'force-dynamic';
 // Banner background image; null renders a plain black banner until the photo is added
 const BANNER_IMAGE: string | null = null;
 
-// "Latest Updates" feed: every post as a card (with or without image) in a masonry layout.
+// "Latest Updates" feed: every non-event post as a card (with or without image) in a masonry layout.
 // Posts open the shared post page at /events/[slug].
 export default async function PostsPage() {
     let posts: Post[];
@@ -25,9 +27,11 @@ export default async function PostsPage() {
         const data = await Promise.resolve(cosmic.objects
         .find({ type: 'posts' })
         .props('title,slug,metadata')
-        .limit(50))
+        .limit(MAX_EVENTS))
         .catch((err) => { if (err?.status === 404) return { objects: [] }; throw err; });
-        posts = data.objects;
+        // Everything not explicitly an Event (including a missing type) is a Post. Filtered here
+        // rather than in the query because Cosmic can't match "not Event or missing" in one filter.
+        posts = (data.objects as Post[]).filter((post) => !isEvent(post.metadata?.type));
     } catch (error) {
         console.error('Error fetching posts:', error);
         notFound();

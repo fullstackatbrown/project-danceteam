@@ -20,6 +20,14 @@ The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (a
 - Zero posts (all events or any category): large muted "No upcoming events — keep checking!" centered in display font; filters stay visible above it. With `EMPTY_STATE_IMAGE` set, the dancers illustration sits faded in the bottom-right corner behind the text, is ignored by screen readers, and doesn't cause horizontal scroll at 375px.
 - Long titles/descriptions: card text clamps; detail page wraps without horizontal scroll.
 
+### Post vs Event split (`type` select: "Post" / "Event")
+- `/events` (all categories and pages) lists only posts with type "Event"; category filters and page counts only count Events.
+- `/posts` lists every post that isn't type "Event": type "Post", missing, or any unexpected value. A post never disappears from both pages.
+- Event detail page: back link "All events" → `/events`; no "Other Posts" row.
+- Post detail page: back link "Latest updates" → `/posts`; "Other Posts" shows only other Posts (never Events, never the current post), newest `date_posted` first.
+- Changing a post's type in Cosmic moves it between the two pages on refresh.
+- Verified 2026-12-08 against live data: `/events` shows the 4 Events, `/posts` the 2 Posts; `nald` links back to `/events` with no Other Posts; `demo-post` and `dance-team-stories` link back to `/posts` and list each other. `isEvent` checked for "Event", `{value: "Event"}`, "Post", null, undefined, "", "event", {}, 42 (only the first two are Events).
+
 ### Events list (`/events`, row design)
 - Banner "Events" (left-aligned); category filters below (stacked on mobile, one row from 640px).
 - Each post is a row: red date block (day, then MMM · YYYY), small category · date line, title, one-line description, ↗ arrow; the whole row links to `/events/<slug>`. Rows separated by thin lines.
@@ -57,10 +65,10 @@ The pages read Cosmic `posts` objects: `post_name`, `date_posted`, `category` (a
 - Text like `{new}` or `<$10` displays literally and never crashes the page. Excerpt clamps at 5 lines.
 
 ### Post page design (`/events/[slug]`)
-- Burgundy banner with "All events" link (top left, back to `/events`), the title, and a category · date · location line (missing parts omitted).
+- Burgundy banner with a back link (top left: "All events" → `/events` on Events, "Latest updates" → `/posts` on Posts), the title, and a category · date · location line (missing parts omitted).
 - With a poster: image in a red frame straddles the banner's bottom edge. Without: no empty frame, content starts right under the banner.
 - Content renders markdown full-size: `#`/`##` as centered red display headings, paragraphs, bold/italic, lists centered as a block, links red and opening in a new tab. Works for plain markdown and HTML-wrapped markdown.
-- "Other Posts" shows the most recent posts (by creation date) excluding the current one: 3 cards ≥1024px, 2 ≥640px, 1 on mobile. Posts without a poster show a burgundy block instead of an image.
+- "Other Posts" (Post pages only) shows the newest other Posts by `date_posted`: 3 cards ≥1024px, 2 ≥640px, 1 on mobile. Posts without a poster show a burgundy block instead of an image.
 - If fetching other posts fails, the post still renders and the row is hidden.
 - Unknown slug still returns 404.
 - Share button (banner, right of title): where the browser supports the share sheet (most phones, Safari), it opens with the post title and URL; closing the sheet does nothing else. Elsewhere it copies the URL and shows "Link copied" for ~2s. If clipboard access fails it shows "Couldn't copy link". Status is announced to screen readers; button is keyboard-reachable with a visible focus ring.

@@ -9,6 +9,9 @@ import PostContent from "./PostContent";
 import OtherPostCard from "./OtherPostCard";
 import ShareButton from "./ShareButton";
 import { categoryLabel } from "../categories";
+import { isEvent } from "../postType";
+import { MAX_EVENTS, sortNewestFirst } from "../paging";
+import type { Post } from "../types";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,17 +36,26 @@ export default async function EventDetailPage({ params }: Props) {
         notFound();
     }
 
-    // Most recent posts for the "Other Posts" row. Fetch one extra in case the current post is among them.
-    // A failure here should not take down the post itself, so any error just hides the row.
-    const recent = await Promise.resolve(cosmic.objects
-    .find({ type: 'posts' })
-    .props('title,slug,metadata')
-    .sort('-created_at')
-    .limit(4))
-    .catch((err) => { if (err?.status !== 404) console.error('Error fetching other posts:', err); return { objects: [] }; });
-    const otherPosts = recent.objects.filter((p: { slug: string }) => p.slug !== slug).slice(0, 3);
-
     const { metadata } = event;
+    // Events link back to /events and have no "Other Posts" row; everything else is a Post
+    // (see postType.ts) and links back to the Latest Updates page.
+    const eventPage = isEvent(metadata?.type);
+    const back = eventPage ? { href: '/events', label: 'All events' } : { href: '/posts', label: 'Latest updates' };
+
+    // "Other Posts": the 3 newest other Posts by date_posted. Cosmic can't sort by that field or
+    // filter "not Event", so all posts are loaded, then filtered and sorted here (as on /events).
+    // A failure here should not take down the post itself, so any error just hides the row.
+    let otherPosts: Post[] = [];
+    if (!eventPage) {
+        const all = await Promise.resolve(cosmic.objects
+        .find({ type: 'posts' })
+        .props('title,slug,metadata')
+        .limit(MAX_EVENTS))
+        .catch((err) => { if (err?.status !== 404) console.error('Error fetching other posts:', err); return { objects: [] }; });
+        const candidates = (all.objects as Post[]).filter((p) => p.slug !== slug && !isEvent(p.metadata?.type));
+        otherPosts = sortNewestFirst(candidates).slice(0, 3);
+    }
+
     const title = metadata?.post_name || event.title;
     const meta = [categoryLabel(metadata?.category), formatEventDate(metadata?.date_posted), metadata?.location].filter(Boolean).join(' · ');
     const imageSrc: string | undefined = metadata?.poster?.imgix_url;
@@ -53,13 +65,13 @@ export default async function EventDetailPage({ params }: Props) {
             <header className="bg-[#7a1712] text-white">
                 <div className={`mx-auto max-w-4xl px-4 pt-6 sm:px-8 ${imageSrc ? 'pb-32 sm:pb-40' : 'pb-16 sm:pb-20'}`}>
                     <Link
-                        href="/events"
+                        href={back.href}
                         className="inline-flex min-h-11 items-center gap-2 text-sm font-medium uppercase tracking-wide text-white/80 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
                         </svg>
-                        All events
+                        {back.label}
                     </Link>
                     <div className="mt-8 flex items-start justify-between gap-4">
                         <h1 className={`${displayFont.className} max-w-2xl text-5xl leading-none sm:text-7xl`}>{title}</h1>
@@ -88,7 +100,7 @@ export default async function EventDetailPage({ params }: Props) {
                     <section aria-labelledby="other-posts" className="mt-10">
                         <h2 id="other-posts" className="text-lg text-zinc-900">Other Posts</h2>
                         <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            {otherPosts.map((p: { slug: string; title: string; metadata?: { post_name?: string; poster?: { imgix_url?: string } } }, i: number) => (
+                            {otherPosts.map((p, i) => (
                                 <li key={p.slug} className={OTHER_POST_VISIBILITY[i]}>
                                     <OtherPostCard
                                         href={`/events/${p.slug}`}

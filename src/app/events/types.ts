@@ -7,6 +7,7 @@ export type Post = {
         post_name?: string;
         date_posted?: unknown;
         category?: unknown; // select field: the chosen option's text
+        type?: unknown; // select field: "Post" or "Event" (see postType.ts)
         content?: unknown; // markdown, possibly wrapped in HTML
         location?: string;
         poster?: { imgix_url?: string };

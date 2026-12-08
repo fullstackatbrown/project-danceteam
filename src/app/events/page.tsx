@@ -9,6 +9,7 @@ import EventsEmptyState, { DANCERS_IMAGE } from './EventsEmptyState';
 import type { Post } from './types';
 import Pagination from './Pagination';
 import { MAX_EVENTS, pageSlice, parsePage, sortNewestFirst, totalPages } from './paging';
+import { EVENT_TYPE } from './postType';
 
 // Banner background image; null renders a plain black banner until the photo is added
 const BANNER_IMAGE: string | null = null;
@@ -31,9 +32,10 @@ export default async function EventsPage({ searchParams }: PageProps<'/events'>)
     let events: Post[];
     let total: number;
     try {
+        // Only posts marked as Events; Posts are listed on /posts.
         // Cosmic answers an empty result with a 404 error, so treat that as no events
         const data = await Promise.resolve(cosmic.objects
-        .find({ type : 'posts', ...(active && { 'metadata.category': active.title }) })
+        .find({ type : 'posts', 'metadata.type': EVENT_TYPE, ...(active && { 'metadata.category': active.title }) })
         .props('title,slug,metadata')
         .limit(MAX_EVENTS))
         .catch((err) => { if (err?.status === 404) return { objects: [] }; throw err; });
