@@ -150,13 +150,14 @@ export default async function Home() {
         )}
       </section>
 
-      {/* Category cards: wide photo, tall photo, wide photo */}
+      {/* Category cards: wide photo, tall photo, wide photo.
+          The 16:9:16 columns make the 4:3 and 3:4 photos the same height. */}
       <section className="bg-cream py-16">
-        <ul className="content-width grid gap-8 sm:grid-cols-[3fr_2fr_3fr] sm:items-end">
+        <ul className="content-width grid gap-8 sm:grid-cols-[16fr_9fr_16fr] sm:items-start">
           {categoryCards.map(({ slug, label, portrait, photo }) => {
             const image = photo ?? categoryImage(slug);
             return (
-              <li key={slug} className={portrait ? "w-2/3 sm:mx-auto sm:w-3/4" : undefined}>
+              <li key={slug} className={portrait ? "w-2/3 sm:w-full" : undefined}>
                 <Link href={`/events?category=${slug}`} className="group flex flex-col gap-3">
                   <div
                     className={`overflow-hidden bg-zinc-300 ${portrait ? "aspect-[3/4]" : "aspect-[4/3]"}`}
