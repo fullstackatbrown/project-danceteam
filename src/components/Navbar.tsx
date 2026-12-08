@@ -5,6 +5,7 @@ const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
+  { label: "News", href: "/posts" },
   { label: "Events", href: "/events" },
   { label: "Videos", href: "/videos" },
   { label: "Gallery", href: "/gallery" },
@@ -29,7 +30,7 @@ export default function Navbar() {
       <ul className="flex flex-1 items-stretch pl-[2vw] pr-[3vw] text-[3.9vw] md:pr-0 md:items-center md:gap-[2vw] md:pl-8 md:text-[2.7vw] lg:gap-7 lg:pl-12 lg:text-[clamp(26px,2.7vw,28px)] xl:gap-9 xl:pl-17.5 xl:text-[28px]">
         {links.map(({ href, label }) => (
           <li key={label} className="flex">
-            <Link href={href} className="flex items-center px-[1vw] underline-offset-4 hover:underline md:px-0">
+            <Link href={href} className="flex items-center px-[0.8vw] underline-offset-4 hover:underline md:px-0">
               {label}
             </Link>
           </li>

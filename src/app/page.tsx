@@ -15,10 +15,11 @@ const fallback = {
 
 // The three category cards. `slug` matches the categories in Cosmic,
 // so each card opens the Events page filtered to that category.
+// `photo` is a temporary file in /public; without one, a post poster is used.
 const categoryCards = [
-  { slug: "halftime-shows", label: "Halftime Shows" },
-  { slug: "competitions", label: "Competitions" },
-  { slug: "community-performances", label: "Community Performances" },
+  { slug: "halftime-shows", label: "Halftime Shows", photo: "/home/halftime-shows.png" },
+  { slug: "competitions", label: "Competitions", photo: "/home/competitions.png" },
+  { slug: "community-performances", label: "Community Performances", photo: "/home/halftime-shows.png" },
 ];
 
 export default async function Home() {
@@ -37,7 +38,7 @@ export default async function Home() {
     .sort((a, b) => a.metadata.date_posted.localeCompare(b.metadata.date_posted))
     .slice(0, 3);
 
-  // Each category card shows the poster from that category's newest post.
+  // Cards without a `photo` show the poster from that category's newest post.
   const categoryImage = (slug: string) =>
     posts.find((p) => p.metadata.category?.slug === slug && p.metadata.poster)?.metadata
       .poster?.imgix_url;
@@ -130,8 +131,8 @@ export default async function Home() {
       {/* Category cards */}
       <section className="bg-cream py-16">
         <ul className="content-width grid gap-6 sm:grid-cols-3">
-          {categoryCards.map(({ slug, label }) => {
-            const image = categoryImage(slug);
+          {categoryCards.map(({ slug, label, photo }) => {
+            const image = photo ?? categoryImage(slug);
             return (
               <li key={slug}>
                 <Link href={`/events?category=${slug}`} className="group flex flex-col gap-3">
