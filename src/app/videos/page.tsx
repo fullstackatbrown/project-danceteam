@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getAllVideos } from "@/lib/video";
 import { getYouTubeId } from "@/lib/youtube";
 import VideoCard from "@/components/VideoCard";
-import { displayFont } from "@/lib/fonts";
+import { titleFont } from "@/lib/fonts";
 
 // The archive shows one featured video plus this many in the grid until "View All" is clicked.
 const GRID_PREVIEW_COUNT = 5;
@@ -20,12 +20,12 @@ export default async function Videos({ searchParams }: PageProps<"/videos">) {
   return (
     <main className="flex flex-1 flex-col bg-white">
       <div className="mx-auto flex w-full max-w-[1327px] flex-col items-center px-6 pt-14 pb-16 md:px-0 md:pt-20 md:pb-[100px]">
-        <h1 className={`${displayFont.className} text-center text-[56px] leading-none text-[#4a372b] md:text-[102px]`}>
+        <h1 className={`${titleFont.className} text-center text-[56px] leading-none text-title-text md:text-[102px]`}>
           Video Archive
         </h1>
 
         {!featured ? (
-          <p className="mt-10 text-zinc-600">No videos yet. Check back soon!</p>
+          <p className="mt-10 text-muted-text">No videos yet. Check back soon!</p>
         ) : (
           <>
             <VideoCard video={featured} className="mt-10 aspect-video w-full md:mt-[60px] md:aspect-[1327/452]" />
@@ -48,7 +48,7 @@ export default async function Videos({ searchParams }: PageProps<"/videos">) {
               <Link
                 href="/videos?view=all"
                 scroll={false}
-                className={`${displayFont.className} mt-[60px] flex h-[69px] w-[232px] items-center justify-center bg-b-red text-[54px] leading-none text-white transition-colors hover:bg-[#7e0000]`}
+                className={`${titleFont.className} mt-[60px] flex h-[69px] w-[232px] items-center justify-center bg-brand-red text-[54px] leading-none text-white transition-opacity hover:opacity-90`}
               >
                 View All
               </Link>
