@@ -21,7 +21,7 @@ export default function VideoCard({ video, className = "" }: { video: Video; cla
   if (!id) return null;
 
   return (
-    <div className={`relative overflow-hidden border-[3px] border-[#7e0000] bg-[#f5f5f5] ${className}`}>
+    <div className={`relative overflow-hidden border-[3px] border-brand-red bg-stone ${className}`}>
       {playing ? (
         <iframe
           src={getEmbedUrl(id)}
@@ -49,7 +49,7 @@ export default function VideoCard({ video, className = "" }: { video: Video; cla
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/40">
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform motion-safe:group-hover:scale-110">
-              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-[#7e0000]">
+              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-brand-red">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
